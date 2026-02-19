@@ -1,0 +1,62 @@
+import matplotlib.pyplot as plt
+
+def zeichne_abweichung(daten):
+    """
+    Stellt die Abweichung der Datenpunkte vom Mittelwert grafisch dar.
+    """
+    if not daten:
+        print("Die Datenliste ist leer.")
+        return
+    
+    # Validierung: Alle Elemente müssen numerisch sein
+    try:
+        daten = [float(x) for x in daten]
+    except (ValueError, TypeError):
+        print("Fehler: Alle Elemente müssen numerisch sein.")
+        return
+
+    # Mittelwert berechnen
+    mittelwert = sum(daten) / len(daten)
+    
+    # Abweichungen berechnen
+    abweichungen = [x - mittelwert for x in daten]
+
+    # Grafik erstellen mit zwei Subplots für bessere Übersichtlichkeit
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
+    
+    # Plot 1: Datenpunkte und Mittelwert
+    ax1.plot(daten, marker='o', label='Datenpunkte', linewidth=2)
+    ax1.axhline(mittelwert, color='red', linestyle='--', label=f'Mittelwert: {mittelwert:.2f}')
+    ax1.set_title("Datenpunkte mit Mittelwert")
+    ax1.set_xlabel("Index")
+    ax1.set_ylabel("Wert")
+    ax1.legend()
+    ax1.grid(True)
+    
+    # Plot 2: Abweichungen als Balken
+    colors = ['green' if x >= 0 else 'red' for x in abweichungen]
+    ax2.bar(range(len(daten)), abweichungen, color=colors, alpha=0.7)
+    ax2.axhline(0, color='black', linestyle='-', linewidth=0.8)
+    ax2.set_title("Abweichung vom Mittelwert")
+    ax2.set_xlabel("Index")
+    ax2.set_ylabel("Abweichung")
+    ax2.grid(True, alpha=0.3)
+    
+    plt.tight_layout()
+    plt.show()
+
+
+# Test mit verschiedenen Datensätzen
+print("Test 1: Standardbeispiel")
+werte1 = [10, 20, 30, 40, 50]
+zeichne_abweichung(werte1)
+
+print("\nTest 2: Negative Werte")
+werte2 = [-5, 0, 5, 10, 15]
+zeichne_abweichung(werte2)
+
+print("\nTest 3: Leere Liste")
+zeichne_abweichung([])
+
+print("\nTest 4: Ungültige Eingabe")
+zeichne_abweichung([10, 'abc', 30])
